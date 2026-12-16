@@ -148,13 +148,16 @@ class Configuracion:
         return self.costo_vehiculo * len(self.rutas)
 
     def con_parametros(self, dias=None, semilla_base=None,
-                       probabilidad_incidente=None, demora_incidente=None):
+                       probabilidad_incidente=None, demora_incidente=None,
+                       trabajadores=None, tamano_lote=None):
         """Copia validada con parámetros sustituidos solo en memoria."""
         cambios = {
             "dias": dias,
             "semilla_base": semilla_base,
             "probabilidad_incidente": probabilidad_incidente,
             "demora_incidente": demora_incidente,
+            "trabajadores": trabajadores,
+            "tamano_lote": tamano_lote,
         }
         return replace(self, **{k: v for k, v in cambios.items() if v is not None})
 

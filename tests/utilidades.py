@@ -1,9 +1,11 @@
 """Apoyos de prueba: generadores controlados y configuración pequeña."""
 
+import os
 import random
 from pathlib import Path
 
 from distribucion.configuracion import Configuracion, Parada, Ruta
+from distribucion.jornada import SimuladorJornada
 
 JSON_ORIGINAL = Path(__file__).resolve().parent.parent / "caso_distribucion.json"
 
@@ -73,3 +75,21 @@ def configuracion_pequena():
             Ruta("V2", (parada("R05", "DEP"),)),
         ),
     )
+
+
+class SimuladorQueFalla(SimuladorJornada):
+    """Lanza una excepción controlada al simular la jornada 15."""
+
+    def simular(self, id_dia, rng=None):
+        if id_dia == 15:
+            raise ValueError("fallo controlado en la jornada 15")
+        return super().simular(id_dia, rng)
+
+
+class SimuladorQueAborta(SimuladorJornada):
+    """Termina el proceso sin mensajes al llegar a la jornada 15 (salida inesperada)."""
+
+    def simular(self, id_dia, rng=None):
+        if id_dia == 15:
+            os._exit(3)
+        return super().simular(id_dia, rng)

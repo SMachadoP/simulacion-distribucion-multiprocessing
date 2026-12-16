@@ -135,9 +135,9 @@ class TerminalTest(unittest.TestCase):
         self.assertIn("No existe", errores.getvalue())
 
     def test_reporte_sin_datos(self):
-        from distribucion.secuencial import EjecucionSecuencial
+        from distribucion.resultados import ResultadoEjecucion
         config = CargadorConfiguracion.cargar(JSON_ORIGINAL)
-        texto = formatear_reporte(EjecucionSecuencial(config, Acumulador(), 0.0, 10))
+        texto = formatear_reporte(ResultadoEjecucion(config, Acumulador(), 0.0, 10))
         self.assertIn("Jornadas completadas: 0", texto)
         self.assertIn("Entregas puntuales (%): sin datos", texto)
         self.assertIn("Costo promedio diario: sin datos", texto)

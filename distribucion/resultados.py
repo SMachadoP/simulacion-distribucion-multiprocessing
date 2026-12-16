@@ -1,6 +1,10 @@
-"""Acumulación de jornadas e indicadores derivados."""
+"""Acumulación de jornadas, indicadores y resultados de una ejecución."""
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
+
+ESTADO_COMPLETADA = "completada"
+ESTADO_CANCELADA = "cancelada"
+ESTADO_FALLIDA = "fallida"
 
 
 @dataclass
@@ -49,6 +53,20 @@ class Acumulador:
             ruta.entregas_tardias += resultado.entregas_tardias
             ruta.retraso_total += resultado.retraso_total
 
+    def combinar(self, otro):
+        """Suma los conteos de otro acumulador (por ejemplo, el de un lote)."""
+        self.jornadas_completadas += otro.jornadas_completadas
+        self.jornadas_puntuales += otro.jornadas_puntuales
+        self.entregas_puntuales += otro.entregas_puntuales
+        self.entregas_tardias += otro.entregas_tardias
+        self.retraso_total += otro.retraso_total
+        self.costo_total += otro.costo_total
+        for vehiculo_id, parcial in otro.rutas.items():
+            ruta = self.rutas.setdefault(vehiculo_id, AcumuladorRuta(vehiculo_id))
+            ruta.entregas_puntuales += parcial.entregas_puntuales
+            ruta.entregas_tardias += parcial.entregas_tardias
+            ruta.retraso_total += parcial.retraso_total
+
     @property
     def entregas(self):
         return self.entregas_puntuales + self.entregas_tardias
@@ -74,6 +92,59 @@ class Acumulador:
         if self.jornadas_completadas == 0:
             return None
         return self.jornadas_puntuales / self.jornadas_completadas >= meta
+
+
+@dataclass(frozen=True)
+class ResultadoEjecucion:
+    """Resultado consolidado de una ejecución secuencial o multiproceso."""
+
+    configuracion: object
+    acumulador: Acumulador
+    segundos: float
+    jornadas_solicitadas: int
+    modo: str = "secuencial"
+    estado: str = ESTADO_COMPLETADA
+    trabajadores: int | None = None
+    pids: tuple = ()
+    detalle: tuple = ()
+
+    @property
+    def completa(self):
+        return (self.estado == ESTADO_COMPLETADA
+                and self.acumulador.jornadas_completadas == self.jornadas_solicitadas)
+
+    @property
+    def multiproceso(self):
+        return self.modo == "multiproceso"
+
+    def es_comparable_con(self, otro):
+        """Misma configuración salvo modo y trabajadores.
+
+        El lote se exige igual solo entre dos ejecuciones multiproceso,
+        porque en modo secuencial no se utiliza.
+        """
+        if self.multiproceso and otro.multiproceso:
+            if self.configuracion.tamano_lote != otro.configuracion.tamano_lote:
+                return False
+        return _sin_reparto(self.configuracion) == _sin_reparto(otro.configuracion)
+
+
+def aceleramiento(secuencial, paralelo):
+    """Devuelve (S, E, None) o (None, None, motivo) si no es válido calcularlo."""
+    if secuencial is None or paralelo is None:
+        return None, None, "falta una ejecución secuencial o multiproceso"
+    if not (secuencial.completa and paralelo.completa):
+        return None, None, "una de las ejecuciones no está completa"
+    if not secuencial.es_comparable_con(paralelo):
+        return None, None, "las configuraciones no son equivalentes"
+    if paralelo.segundos <= 0:
+        return None, None, "tiempo paralelo no válido"
+    s = secuencial.segundos / paralelo.segundos
+    return s, s / paralelo.trabajadores, None
+
+
+def _sin_reparto(configuracion):
+    return replace(configuracion, trabajadores=1, tamano_lote=1)
 
 
 def _porcentaje(parte, total):
