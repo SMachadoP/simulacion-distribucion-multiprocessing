@@ -1,0 +1,12 @@
+# Referencia NO oficial por terminal (sin GUI), N = 100 000, semilla 2026, lote 100, p = 0.10, demora 20
+# Fecha: 2026-12-16T16:20:00-05:00. Comando: python -m distribucion --modo <modo> [--trabajadores p] --dias 100000 --lote 100
+# Sirve solo como contexto para el análisis; no forma parte de los 18 experimentos oficiales.
+repeticion 1 | --modo secuencial | Tiempo: 2.447 s
+repeticion 1 | --modo multiproceso --trabajadores 1 | Tiempo: 2.928 s
+repeticion 1 | --modo multiproceso --trabajadores 2 | Tiempo: 1.818 s
+repeticion 2 | --modo secuencial | Tiempo: 2.418 s
+repeticion 2 | --modo multiproceso --trabajadores 1 | Tiempo: 2.959 s
+repeticion 2 | --modo multiproceso --trabajadores 2 | Tiempo: 1.861 s
+repeticion 3 | --modo secuencial | Tiempo: 2.448 s
+repeticion 3 | --modo multiproceso --trabajadores 1 | Tiempo: 2.932 s
+repeticion 3 | --modo multiproceso --trabajadores 2 | Tiempo: 1.870 s

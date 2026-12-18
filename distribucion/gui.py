@@ -23,8 +23,8 @@ from .terminal import ARCHIVO_PREDETERMINADO, formatear_reporte
 
 INTERVALO_MS = 10
 REFRESCO_S = 0.1
-NOTA_TIEMPO_GUI = ("verificación de funcionamiento con la GUI; "
-                   "no es uno de los 18 experimentos oficiales")
+NOTA_TIEMPO_GUI = ("ejecución manual con la GUI; los experimentos oficiales "
+                   "se registran con python -m distribucion.experimentos")
 
 CAMPOS = (
     ("dias", "Jornadas (entero ≥ 1)"),
@@ -87,6 +87,8 @@ class AplicacionGUI:
         self.cierre_pendiente = False
         self.cerrada = False
         self._ultimo_refresco = 0.0
+        self.nota_tiempo = NOTA_TIEMPO_GUI
+        self.al_terminar = None  # callback opcional (serie experimental)
         raiz.title("Simulación de distribución — Cuenca")
         raiz.protocol("WM_DELETE_WINDOW", self.solicitar_cierre)
         self._construir(base)
@@ -265,9 +267,11 @@ class AplicacionGUI:
         self.estado.set(f"Estado: {resultado.estado}")
         if resultado.detalle:
             self.mensaje_error.set("; ".join(resultado.detalle))
-        self._escribir(self.texto_resultado, formatear_reporte(resultado, NOTA_TIEMPO_GUI))
+        self._escribir(self.texto_resultado, formatear_reporte(resultado, self.nota_tiempo))
         self._escribir(self.texto_comparacion, self.texto_de_comparacion())
         self._bloquear(False)
+        if self.al_terminar is not None:
+            self.al_terminar(resultado)
         if self.cierre_pendiente:
             self._destruir()
 
@@ -299,7 +303,7 @@ class AplicacionGUI:
             lineas.append(f"Aceleramiento S = Ts/Tp = {s:.3f}; eficiencia E = S/p = {e:.3f}")
             iguales = secuencial.acumulador == paralelo.acumulador
             lineas.append("Acumuladores enteros idénticos: " + ("sí" if iguales else "NO"))
-        lineas.append(f"Nota: {NOTA_TIEMPO_GUI}.")
+        lineas.append(f"Nota: {self.nota_tiempo}.")
         return "\n".join(lineas)
 
     # -- Utilidades de widgets --

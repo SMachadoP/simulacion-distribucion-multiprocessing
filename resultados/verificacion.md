@@ -1,0 +1,134 @@
+# Verificación de resultados/mediciones.csv
+
+Generado por `python -m analisis.resumen`.
+
+Resultado: **APROBADA** (126 comprobaciones superadas, 0 fallidas).
+
+## Superadas
+
+- ✓ Hay 18 registros (encontrados: 18)
+- ✓ Sin combinaciones repetidas
+- ✓ Sin combinaciones faltantes
+- ✓ Sin combinaciones fuera del plan
+- ✓ Todas las filas son de una misma serie
+- ✓ orden 1 (10000, secuencial, p=0, rep 1): estado completada (completada)
+- ✓ orden 1 (10000, secuencial, p=0, rep 1): jornadas completadas = N
+- ✓ orden 1 (10000, secuencial, p=0, rep 1): entregas = 12 × N (120000)
+- ✓ orden 1 (10000, secuencial, p=0, rep 1): semilla 2026, lote 100, p 0.10, demora 20
+- ✓ orden 1 (10000, secuencial, p=0, rep 1): JSON original (SHA-256)
+- ✓ orden 1 (10000, secuencial, p=0, rep 1): tiempo positivo
+- ✓ orden 2 (10000, multiproceso, p=1, rep 1): estado completada (completada)
+- ✓ orden 2 (10000, multiproceso, p=1, rep 1): jornadas completadas = N
+- ✓ orden 2 (10000, multiproceso, p=1, rep 1): entregas = 12 × N (120000)
+- ✓ orden 2 (10000, multiproceso, p=1, rep 1): semilla 2026, lote 100, p 0.10, demora 20
+- ✓ orden 2 (10000, multiproceso, p=1, rep 1): JSON original (SHA-256)
+- ✓ orden 2 (10000, multiproceso, p=1, rep 1): tiempo positivo
+- ✓ orden 3 (10000, multiproceso, p=2, rep 1): estado completada (completada)
+- ✓ orden 3 (10000, multiproceso, p=2, rep 1): jornadas completadas = N
+- ✓ orden 3 (10000, multiproceso, p=2, rep 1): entregas = 12 × N (120000)
+- ✓ orden 3 (10000, multiproceso, p=2, rep 1): semilla 2026, lote 100, p 0.10, demora 20
+- ✓ orden 3 (10000, multiproceso, p=2, rep 1): JSON original (SHA-256)
+- ✓ orden 3 (10000, multiproceso, p=2, rep 1): tiempo positivo
+- ✓ orden 4 (10000, secuencial, p=0, rep 2): estado completada (completada)
+- ✓ orden 4 (10000, secuencial, p=0, rep 2): jornadas completadas = N
+- ✓ orden 4 (10000, secuencial, p=0, rep 2): entregas = 12 × N (120000)
+- ✓ orden 4 (10000, secuencial, p=0, rep 2): semilla 2026, lote 100, p 0.10, demora 20
+- ✓ orden 4 (10000, secuencial, p=0, rep 2): JSON original (SHA-256)
+- ✓ orden 4 (10000, secuencial, p=0, rep 2): tiempo positivo
+- ✓ orden 5 (10000, multiproceso, p=1, rep 2): estado completada (completada)
+- ✓ orden 5 (10000, multiproceso, p=1, rep 2): jornadas completadas = N
+- ✓ orden 5 (10000, multiproceso, p=1, rep 2): entregas = 12 × N (120000)
+- ✓ orden 5 (10000, multiproceso, p=1, rep 2): semilla 2026, lote 100, p 0.10, demora 20
+- ✓ orden 5 (10000, multiproceso, p=1, rep 2): JSON original (SHA-256)
+- ✓ orden 5 (10000, multiproceso, p=1, rep 2): tiempo positivo
+- ✓ orden 6 (10000, multiproceso, p=2, rep 2): estado completada (completada)
+- ✓ orden 6 (10000, multiproceso, p=2, rep 2): jornadas completadas = N
+- ✓ orden 6 (10000, multiproceso, p=2, rep 2): entregas = 12 × N (120000)
+- ✓ orden 6 (10000, multiproceso, p=2, rep 2): semilla 2026, lote 100, p 0.10, demora 20
+- ✓ orden 6 (10000, multiproceso, p=2, rep 2): JSON original (SHA-256)
+- ✓ orden 6 (10000, multiproceso, p=2, rep 2): tiempo positivo
+- ✓ orden 7 (10000, secuencial, p=0, rep 3): estado completada (completada)
+- ✓ orden 7 (10000, secuencial, p=0, rep 3): jornadas completadas = N
+- ✓ orden 7 (10000, secuencial, p=0, rep 3): entregas = 12 × N (120000)
+- ✓ orden 7 (10000, secuencial, p=0, rep 3): semilla 2026, lote 100, p 0.10, demora 20
+- ✓ orden 7 (10000, secuencial, p=0, rep 3): JSON original (SHA-256)
+- ✓ orden 7 (10000, secuencial, p=0, rep 3): tiempo positivo
+- ✓ orden 8 (10000, multiproceso, p=1, rep 3): estado completada (completada)
+- ✓ orden 8 (10000, multiproceso, p=1, rep 3): jornadas completadas = N
+- ✓ orden 8 (10000, multiproceso, p=1, rep 3): entregas = 12 × N (120000)
+- ✓ orden 8 (10000, multiproceso, p=1, rep 3): semilla 2026, lote 100, p 0.10, demora 20
+- ✓ orden 8 (10000, multiproceso, p=1, rep 3): JSON original (SHA-256)
+- ✓ orden 8 (10000, multiproceso, p=1, rep 3): tiempo positivo
+- ✓ orden 9 (10000, multiproceso, p=2, rep 3): estado completada (completada)
+- ✓ orden 9 (10000, multiproceso, p=2, rep 3): jornadas completadas = N
+- ✓ orden 9 (10000, multiproceso, p=2, rep 3): entregas = 12 × N (120000)
+- ✓ orden 9 (10000, multiproceso, p=2, rep 3): semilla 2026, lote 100, p 0.10, demora 20
+- ✓ orden 9 (10000, multiproceso, p=2, rep 3): JSON original (SHA-256)
+- ✓ orden 9 (10000, multiproceso, p=2, rep 3): tiempo positivo
+- ✓ orden 10 (100000, secuencial, p=0, rep 1): estado completada (completada)
+- ✓ orden 10 (100000, secuencial, p=0, rep 1): jornadas completadas = N
+- ✓ orden 10 (100000, secuencial, p=0, rep 1): entregas = 12 × N (1200000)
+- ✓ orden 10 (100000, secuencial, p=0, rep 1): semilla 2026, lote 100, p 0.10, demora 20
+- ✓ orden 10 (100000, secuencial, p=0, rep 1): JSON original (SHA-256)
+- ✓ orden 10 (100000, secuencial, p=0, rep 1): tiempo positivo
+- ✓ orden 11 (100000, multiproceso, p=1, rep 1): estado completada (completada)
+- ✓ orden 11 (100000, multiproceso, p=1, rep 1): jornadas completadas = N
+- ✓ orden 11 (100000, multiproceso, p=1, rep 1): entregas = 12 × N (1200000)
+- ✓ orden 11 (100000, multiproceso, p=1, rep 1): semilla 2026, lote 100, p 0.10, demora 20
+- ✓ orden 11 (100000, multiproceso, p=1, rep 1): JSON original (SHA-256)
+- ✓ orden 11 (100000, multiproceso, p=1, rep 1): tiempo positivo
+- ✓ orden 12 (100000, multiproceso, p=2, rep 1): estado completada (completada)
+- ✓ orden 12 (100000, multiproceso, p=2, rep 1): jornadas completadas = N
+- ✓ orden 12 (100000, multiproceso, p=2, rep 1): entregas = 12 × N (1200000)
+- ✓ orden 12 (100000, multiproceso, p=2, rep 1): semilla 2026, lote 100, p 0.10, demora 20
+- ✓ orden 12 (100000, multiproceso, p=2, rep 1): JSON original (SHA-256)
+- ✓ orden 12 (100000, multiproceso, p=2, rep 1): tiempo positivo
+- ✓ orden 13 (100000, secuencial, p=0, rep 2): estado completada (completada)
+- ✓ orden 13 (100000, secuencial, p=0, rep 2): jornadas completadas = N
+- ✓ orden 13 (100000, secuencial, p=0, rep 2): entregas = 12 × N (1200000)
+- ✓ orden 13 (100000, secuencial, p=0, rep 2): semilla 2026, lote 100, p 0.10, demora 20
+- ✓ orden 13 (100000, secuencial, p=0, rep 2): JSON original (SHA-256)
+- ✓ orden 13 (100000, secuencial, p=0, rep 2): tiempo positivo
+- ✓ orden 14 (100000, multiproceso, p=1, rep 2): estado completada (completada)
+- ✓ orden 14 (100000, multiproceso, p=1, rep 2): jornadas completadas = N
+- ✓ orden 14 (100000, multiproceso, p=1, rep 2): entregas = 12 × N (1200000)
+- ✓ orden 14 (100000, multiproceso, p=1, rep 2): semilla 2026, lote 100, p 0.10, demora 20
+- ✓ orden 14 (100000, multiproceso, p=1, rep 2): JSON original (SHA-256)
+- ✓ orden 14 (100000, multiproceso, p=1, rep 2): tiempo positivo
+- ✓ orden 15 (100000, multiproceso, p=2, rep 2): estado completada (completada)
+- ✓ orden 15 (100000, multiproceso, p=2, rep 2): jornadas completadas = N
+- ✓ orden 15 (100000, multiproceso, p=2, rep 2): entregas = 12 × N (1200000)
+- ✓ orden 15 (100000, multiproceso, p=2, rep 2): semilla 2026, lote 100, p 0.10, demora 20
+- ✓ orden 15 (100000, multiproceso, p=2, rep 2): JSON original (SHA-256)
+- ✓ orden 15 (100000, multiproceso, p=2, rep 2): tiempo positivo
+- ✓ orden 16 (100000, secuencial, p=0, rep 3): estado completada (completada)
+- ✓ orden 16 (100000, secuencial, p=0, rep 3): jornadas completadas = N
+- ✓ orden 16 (100000, secuencial, p=0, rep 3): entregas = 12 × N (1200000)
+- ✓ orden 16 (100000, secuencial, p=0, rep 3): semilla 2026, lote 100, p 0.10, demora 20
+- ✓ orden 16 (100000, secuencial, p=0, rep 3): JSON original (SHA-256)
+- ✓ orden 16 (100000, secuencial, p=0, rep 3): tiempo positivo
+- ✓ orden 17 (100000, multiproceso, p=1, rep 3): estado completada (completada)
+- ✓ orden 17 (100000, multiproceso, p=1, rep 3): jornadas completadas = N
+- ✓ orden 17 (100000, multiproceso, p=1, rep 3): entregas = 12 × N (1200000)
+- ✓ orden 17 (100000, multiproceso, p=1, rep 3): semilla 2026, lote 100, p 0.10, demora 20
+- ✓ orden 17 (100000, multiproceso, p=1, rep 3): JSON original (SHA-256)
+- ✓ orden 17 (100000, multiproceso, p=1, rep 3): tiempo positivo
+- ✓ orden 18 (100000, multiproceso, p=2, rep 3): estado completada (completada)
+- ✓ orden 18 (100000, multiproceso, p=2, rep 3): jornadas completadas = N
+- ✓ orden 18 (100000, multiproceso, p=2, rep 3): entregas = 12 × N (1200000)
+- ✓ orden 18 (100000, multiproceso, p=2, rep 3): semilla 2026, lote 100, p 0.10, demora 20
+- ✓ orden 18 (100000, multiproceso, p=2, rep 3): JSON original (SHA-256)
+- ✓ orden 18 (100000, multiproceso, p=2, rep 3): tiempo positivo
+- ✓ N=10000: acumuladores enteros idénticos en los 9 registros
+- ✓ N=10000: entregas_puntuales = 118416 (observado [118416])
+- ✓ N=10000: entregas_tardias = 1584 (observado [1584])
+- ✓ N=10000: jornadas_puntuales = 8500 (observado [8500])
+- ✓ N=10000: retraso_total_min = 17842 (observado [17842])
+- ✓ N=10000: costo_total_usd = 1223760 (observado [1223760])
+- ✓ N=10000: V1_entregas_tardias = 478 (observado [478])
+- ✓ N=10000: V2_entregas_tardias = 1106 (observado [1106])
+- ✓ N=100000: acumuladores enteros idénticos en los 9 registros
+- ✓ N=100000: entregas_puntuales = 1184044 (observado [1184044])
+- ✓ N=100000: entregas_tardias = 15956 (observado [15956])
+- ✓ N=100000: V1_entregas_tardias = 4915 (observado [4915])
+- ✓ N=100000: V2_entregas_tardias = 11041 (observado [11041])

@@ -1,0 +1,20 @@
+# DiagnÃ³stico NO oficial de tiempos en la GUI (python -m analisis.diagnostico_gui)
+# Fecha: 2026-12-16T16:17:13-05:00. CÃ³digo corregido (ventana de 8 lotes por trabajador).
+
+## Ventana al frente (condiciÃ³n de la serie oficial)
+Diagnóstico no oficial, ventana al frente
+secuencial   p=0 N=100000: total   3.420 s | llamadas a avanzar    61 | dentro   2.461 s | fuera   0.959 s | estado completada
+secuencial   p=0 N=100000: total   4.263 s | llamadas a avanzar    76 | dentro   3.063 s | fuera   1.200 s | estado completada
+multiproceso p=1 N=100000: total   3.232 s | llamadas a avanzar   194 | dentro   0.105 s | fuera   3.127 s | estado completada
+multiproceso p=1 N=100000: total   3.149 s | llamadas a avanzar   189 | dentro   0.100 s | fuera   3.049 s | estado completada
+multiproceso p=2 N=100000: total   1.799 s | llamadas a avanzar   107 | dentro   0.084 s | fuera   1.714 s | estado completada
+multiproceso p=2 N=100000: total   1.818 s | llamadas a avanzar   109 | dentro   0.086 s | fuera   1.732 s | estado completada
+
+## Ventana sin forzar primer plano (--fondo)
+Diagnóstico no oficial, ventana en segundo plano
+secuencial   p=0 N=100000: total   3.459 s | llamadas a avanzar    61 | dentro   2.453 s | fuera   1.005 s | estado completada
+secuencial   p=0 N=100000: total   4.368 s | llamadas a avanzar    75 | dentro   3.038 s | fuera   1.330 s | estado completada
+multiproceso p=1 N=100000: total   3.149 s | llamadas a avanzar   191 | dentro   0.096 s | fuera   3.053 s | estado completada
+multiproceso p=1 N=100000: total   3.093 s | llamadas a avanzar   187 | dentro   0.094 s | fuera   2.999 s | estado completada
+multiproceso p=2 N=100000: total   1.814 s | llamadas a avanzar   108 | dentro   0.081 s | fuera   1.733 s | estado completada
+multiproceso p=2 N=100000: total   1.897 s | llamadas a avanzar   114 | dentro   0.089 s | fuera   1.808 s | estado completada

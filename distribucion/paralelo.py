@@ -20,7 +20,10 @@ from .resultados import (
 
 METODO_INICIO = "spawn"
 ESPERA_TAREA_S = 0.1
-LOTES_EN_VUELO_POR_TRABAJADOR = 2
+# Lotes despachados y aún sin resultado, por trabajador. Debe cubrir el trabajo
+# de un trabajador entre dos callbacks de la GUI (~10-16 ms); un lote de 100
+# jornadas tarda ~2-3 ms, así que con 2 lotes los trabajadores quedaban ociosos.
+LOTES_EN_VUELO_POR_TRABAJADOR = 8
 LIMITE_CIERRE_S = 30.0
 
 
@@ -262,6 +265,8 @@ class CoordinadorMultiproceso:
             self._despachar()
         if self._recibir(espera, max_mensajes):
             self._revisar_procesos()
+        if self.estado == "ejecutando":
+            self._despachar()  # repone de inmediato los lotes cuyo resultado llegó
         if self.estado == "ejecutando" and all(t.finalizado for t in self.trabajadores):
             self.estado = "cerrando"
             self._inicio_cierre = time.perf_counter()
@@ -375,11 +380,28 @@ class CoordinadorMultiproceso:
     def _revisar_procesos(self):
         """Detecta trabajadores que murieron sin enviar confirmación ni error.
 
-        Solo se invoca tras vaciar la cola: los mensajes de un proceso ya
-        terminado se escriben en la tubería antes de que el proceso salga.
+        Un trabajador puede enviar su confirmación y terminar entre la consulta
+        a la cola y esta revisión. Por eso primero se fija qué trabajadores se
+        observaron terminados y después se leen los mensajes pendientes: un
+        proceso escribe todos sus mensajes en la tubería antes de salir, así que
+        tras observarlo terminado su confirmación o error ya es legible. Solo
+        los observados que siguen sin confirmar se declaran fallidos; si otro
+        termina durante la lectura, se revisa en el siguiente callback.
+
+        La lectura adicional está acotada: mientras dura no se despachan lotes,
+        así que solo pueden llegar un resultado por lote en vuelo y un mensaje
+        final por trabajador. Si aun así la cola no queda vacía, la decisión se
+        pospone al siguiente callback en lugar de declarar un fallo prematuro.
         """
-        for info, proceso in zip(self.trabajadores, self._procesos):
-            if not info.finalizado and not proceso.is_alive():
+        terminados = [(info, proceso)
+                      for info, proceso in zip(self.trabajadores, self._procesos)
+                      if not info.finalizado and not proceso.is_alive()]
+        if not terminados:
+            return
+        if not self._recibir(0, self._en_vuelo + len(self.trabajadores) + 1):
+            return
+        for info, proceso in terminados:
+            if not info.finalizado:
                 info.finalizado = True
                 info.exitcode = proceso.exitcode
                 self._fallar(f"Trabajador {info.numero} (PID {info.pid}) terminó "
@@ -429,11 +451,19 @@ class CoordinadorMultiproceso:
         self._segundos = time.perf_counter() - self._inicio
 
     def _cerrar_colas(self):
-        # La cola de tareas puede conservar lotes o centinelas no consumidos tras
-        # una cancelación. Sin trabajadores vivos nadie los leerá, así que se
-        # permite cerrar sin esperar al hilo alimentador para no bloquear.
-        self._cola_tareas.cancel_join_thread()
+        """Cierra ambas colas e incluye la espera de sus hilos internos.
+
+        En una ejecución normal cada trabajador consumió todos sus lotes y su
+        centinela, así que join_thread() termina sin bloquear. Solo si se
+        detuvo la ejecución (cancelación o fallo) la cola de tareas puede
+        conservar lotes o centinelas que ya nadie leerá: entonces se
+        abandonan con cancel_join_thread() para no esperar indefinidamente.
+        Esa cola nunca transporta resultados, por lo que no se pierden jornadas.
+        """
+        if self._evento_cancelar.is_set():
+            self._cola_tareas.cancel_join_thread()
         self._cola_tareas.close()
+        self._cola_tareas.join_thread()
         self._cola_resultados.close()
         self._cola_resultados.join_thread()
 

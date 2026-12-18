@@ -1,0 +1,29 @@
+{
+  "fecha_hora": "2026-12-16T16:07:07-05:00",
+  "sistema_operativo": "Windows-11-10.0.26300-SP0",
+  "version_sistema": "10.0.26300",
+  "arquitectura": "AMD64",
+  "cpu": "12th Gen Intel(R) Core(TM) i7-12700H",
+  "nucleos_fisicos": 14,
+  "nucleos_logicos": 20,
+  "procesadores_disponibles_para_el_proceso": 20,
+  "ram_total_bytes": 16780869632,
+  "python": "3.14.0 (tags/v3.14.0:ebf955d, Oct  7 2025, 10:15:03) [MSC v.1944 64 bit (AMD64)]",
+  "implementacion_python": "CPython",
+  "tcl": "8.6.15",
+  "tk": "8.6.15",
+  "metodo_inicio": "spawn",
+  "json": {
+    "archivo": "caso_distribucion.json",
+    "sha256": "1a6c3ddaac08762f3dce6af965af742d8ef75c66bc790cb77cf02638d30a821f"
+  },
+  "politica_gui": {
+    "intervalo_after_ms": 10,
+    "refresco_widgets_s": 0.1,
+    "presupuesto_bloque_secuencial_s": 0.04,
+    "max_mensajes_por_callback": 100,
+    "lotes_en_vuelo_por_trabajador": 2,
+    "espera_tarea_trabajador_s": 0.1,
+    "pausa_entre_mediciones_ms": 1000
+  }
+}

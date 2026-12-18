@@ -1,0 +1,146 @@
+{
+  "serie_id": "serie_20261216_161449",
+  "oficial": true,
+  "estado": "completa",
+  "motivo": "",
+  "mediciones_completas": 18,
+  "mediciones_planificadas": 18,
+  "fin": "2026-12-16T16:15:41-05:00",
+  "parametros": {
+    "semilla": 2026,
+    "lote": 100,
+    "probabilidad": 0.1,
+    "demora": 20
+  },
+  "json_sha256": "1a6c3ddaac08762f3dce6af965af742d8ef75c66bc790cb77cf02638d30a821f",
+  "trabajadores_en_secuencial": 0,
+  "orden": [
+    {
+      "orden": 1,
+      "tamano": 10000,
+      "modo": "secuencial",
+      "trabajadores": 0,
+      "repeticion": 1
+    },
+    {
+      "orden": 2,
+      "tamano": 10000,
+      "modo": "multiproceso",
+      "trabajadores": 1,
+      "repeticion": 1
+    },
+    {
+      "orden": 3,
+      "tamano": 10000,
+      "modo": "multiproceso",
+      "trabajadores": 2,
+      "repeticion": 1
+    },
+    {
+      "orden": 4,
+      "tamano": 10000,
+      "modo": "secuencial",
+      "trabajadores": 0,
+      "repeticion": 2
+    },
+    {
+      "orden": 5,
+      "tamano": 10000,
+      "modo": "multiproceso",
+      "trabajadores": 1,
+      "repeticion": 2
+    },
+    {
+      "orden": 6,
+      "tamano": 10000,
+      "modo": "multiproceso",
+      "trabajadores": 2,
+      "repeticion": 2
+    },
+    {
+      "orden": 7,
+      "tamano": 10000,
+      "modo": "secuencial",
+      "trabajadores": 0,
+      "repeticion": 3
+    },
+    {
+      "orden": 8,
+      "tamano": 10000,
+      "modo": "multiproceso",
+      "trabajadores": 1,
+      "repeticion": 3
+    },
+    {
+      "orden": 9,
+      "tamano": 10000,
+      "modo": "multiproceso",
+      "trabajadores": 2,
+      "repeticion": 3
+    },
+    {
+      "orden": 10,
+      "tamano": 100000,
+      "modo": "secuencial",
+      "trabajadores": 0,
+      "repeticion": 1
+    },
+    {
+      "orden": 11,
+      "tamano": 100000,
+      "modo": "multiproceso",
+      "trabajadores": 1,
+      "repeticion": 1
+    },
+    {
+      "orden": 12,
+      "tamano": 100000,
+      "modo": "multiproceso",
+      "trabajadores": 2,
+      "repeticion": 1
+    },
+    {
+      "orden": 13,
+      "tamano": 100000,
+      "modo": "secuencial",
+      "trabajadores": 0,
+      "repeticion": 2
+    },
+    {
+      "orden": 14,
+      "tamano": 100000,
+      "modo": "multiproceso",
+      "trabajadores": 1,
+      "repeticion": 2
+    },
+    {
+      "orden": 15,
+      "tamano": 100000,
+      "modo": "multiproceso",
+      "trabajadores": 2,
+      "repeticion": 2
+    },
+    {
+      "orden": 16,
+      "tamano": 100000,
+      "modo": "secuencial",
+      "trabajadores": 0,
+      "repeticion": 3
+    },
+    {
+      "orden": 17,
+      "tamano": 100000,
+      "modo": "multiproceso",
+      "trabajadores": 1,
+      "repeticion": 3
+    },
+    {
+      "orden": 18,
+      "tamano": 100000,
+      "modo": "multiproceso",
+      "trabajadores": 2,
+      "repeticion": 3
+    }
+  ],
+  "publicacion": "Publicada en resultados/mediciones.csv."
+}

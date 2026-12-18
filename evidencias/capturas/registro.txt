@@ -1,0 +1,14 @@
+Registro de python -m analisis.capturas_gui (demostración no oficial)
+
+captura 01_multiproceso_en_curso_pid_progreso.png: guardada
+cancelada: estado=cancelada, jornadas=301800, hijos vivos=[]
+captura 02_cancelada_resultado_parcial.png: guardada
+entrada inválida: ocupada=False, mensaje='Probabilidad de incidente: debe estar entre 0 y 1'
+captura 03_entrada_invalida.png: guardada
+captura 04_serie_en_curso_ventana_principal.png: guardada
+captura 05_serie_en_curso_identificacion.png: guardada
+serie de demostración: estado=detenida, registro=evidencias\serie_detenida_demostracion\series\serie_20261216_161635\mediciones.csv
+captura 06_serie_detenida.png: guardada
+cierre solicitado con trabajadores activos, PID [196, 2120]
+captura 07_cerrando_con_trabajadores.png: guardada
+ventana destruida: estado final=cancelada, exitcodes=[0, 0], hijos vivos=[]

@@ -1,0 +1,8 @@
+# Fijar LF en el repositorio y en la copia de trabajo, en cualquier SO.
+# El SHA-256 de caso_distribucion.json se registra en mediciones.csv y
+# analisis.resumen lo verifica: con CRLF (core.autocrlf=true en Windows)
+# el hash cambiaría y la verificación fallaría.
+* text=auto eol=lf
+*.png binary
+*.pdf binary
+*.svg text eol=lf

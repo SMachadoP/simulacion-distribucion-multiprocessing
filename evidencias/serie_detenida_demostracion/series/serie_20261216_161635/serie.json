@@ -1,0 +1,40 @@
+{
+  "serie_id": "serie_20261216_161635",
+  "oficial": false,
+  "estado": "detenida",
+  "motivo": "medición 1 cancelada",
+  "mediciones_completas": 0,
+  "mediciones_planificadas": 3,
+  "fin": "2026-12-16T16:16:42-05:00",
+  "parametros": {
+    "semilla": 2026,
+    "lote": 100,
+    "probabilidad": 0.1,
+    "demora": 20
+  },
+  "json_sha256": "1a6c3ddaac08762f3dce6af965af742d8ef75c66bc790cb77cf02638d30a821f",
+  "trabajadores_en_secuencial": 0,
+  "orden": [
+    {
+      "orden": 1,
+      "tamano": 3000000,
+      "modo": "secuencial",
+      "trabajadores": 0,
+      "repeticion": 1
+    },
+    {
+      "orden": 2,
+      "tamano": 3000000,
+      "modo": "multiproceso",
+      "trabajadores": 1,
+      "repeticion": 1
+    },
+    {
+      "orden": 3,
+      "tamano": 3000000,
+      "modo": "multiproceso",
+      "trabajadores": 2,
+      "repeticion": 1
+    }
+  ]
+}

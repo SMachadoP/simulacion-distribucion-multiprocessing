@@ -7,13 +7,16 @@ no se cumple dentro del límite, la prueba falla en lugar de bloquearse.
 import math
 import multiprocessing
 import os
+import queue
+import threading
 import time
 import unittest
 
 from distribucion.configuracion import CargadorConfiguracion
 from distribucion.jornada import SimuladorJornada
 from distribucion.paralelo import (
-    METODO_INICIO, ConsolidadorLotes, CoordinadorMultiproceso, ResultadoLote, Tarea,
+    METODO_INICIO, ConsolidadorLotes, CoordinadorMultiproceso, ErrorTrabajador,
+    InfoTrabajador, ResultadoLote, SalidaTrabajador, Tarea,
 )
 from distribucion.resultados import Acumulador, aceleramiento
 from distribucion.secuencial import EjecutorSecuencial
@@ -205,6 +208,130 @@ class CancelacionYErroresTest(BaseMultiproceso):
         resultado = coordinador.resultado()
         self.assertEqual(resultado.estado, "fallida")
         self.assertIn("terminó inesperadamente con exitcode 3", " ".join(resultado.detalle))
+
+
+class ColaControlada:
+    """Doble de la cola de resultados: registra cada consulta sin mensajes."""
+
+    def __init__(self, eventos):
+        self.mensajes = []
+        self.eventos = eventos
+
+    def put(self, mensaje):
+        self.mensajes.append(mensaje)
+
+    def get_nowait(self):
+        if not self.mensajes:
+            self.eventos.append("cola vacía")
+            raise queue.Empty
+        return self.mensajes.pop(0)
+
+    def get(self, timeout=None):
+        return self.get_nowait()
+
+    def close(self):
+        pass
+
+    def join_thread(self):
+        pass
+
+    def cancel_join_thread(self):
+        pass
+
+
+class ProcesoControlado:
+    """Doble de Process que termina justo cuando el principal lo revisa.
+
+    Al consultarse is_alive() por primera vez deja sus mensajes finales en la
+    cola y se declara terminado: reproduce sin pausas ni azar la carrera en la
+    que la confirmación llega después de la consulta vacía a la cola.
+    """
+
+    pid = 4242
+
+    def __init__(self, cola, eventos, mensajes_finales, exitcode):
+        self.cola, self.eventos = cola, eventos
+        self.mensajes_finales, self.codigo = mensajes_finales, exitcode
+        self.exitcode = None
+
+    def is_alive(self):
+        if self.exitcode is None:
+            for mensaje in self.mensajes_finales:
+                self.cola.put(mensaje)
+            self.exitcode = self.codigo
+            self.eventos.append("trabajador terminado")
+        return False
+
+    def join(self, timeout=None):
+        pass
+
+    def close(self):
+        pass
+
+
+class CarreraTerminacionTest(unittest.TestCase):
+    """El trabajador confirma y termina entre la consulta vacía y la revisión."""
+
+    def preparar(self, mensajes_finales, exitcode):
+        config = configuracion(dias=10, tamano_lote=10, trabajadores=1)
+        coordinador = CoordinadorMultiproceso(config)
+        eventos = []
+        cola = ColaControlada(eventos)
+        proceso = ProcesoControlado(cola, eventos, mensajes_finales, exitcode)
+        # Estado equivalente a iniciar() con el único lote ya despachado y en
+        # proceso, pero con dobles en lugar de colas y procesos reales.
+        coordinador.estado = "ejecutando"
+        coordinador._inicio = time.perf_counter()
+        coordinador._cola_tareas = ColaControlada([])
+        coordinador._cola_resultados = cola
+        coordinador._evento_cancelar = threading.Event()
+        coordinador._siguiente = None
+        coordinador._centinelas_enviados = True
+        coordinador._procesos = [proceso]
+        coordinador.trabajadores = [InfoTrabajador(1, proceso.pid)]
+        coordinador.consolidador.registrar_despacho(Tarea(0, 0, 10))
+        coordinador._en_vuelo = 1
+        return coordinador, eventos
+
+    def resultado_del_lote(self, config):
+        simulador = SimuladorJornada(config)
+        acumulador = Acumulador()
+        for id_dia in range(10):
+            acumulador.agregar(simulador.simular(id_dia))
+        return ResultadoLote(0, 1, ProcesoControlado.pid, 0, 10, acumulador)
+
+    def test_confirmacion_que_llega_tras_la_consulta_vacia(self):
+        config = configuracion(dias=10, tamano_lote=10, trabajadores=1)
+        coordinador, eventos = self.preparar(
+            [self.resultado_del_lote(config), SalidaTrabajador(1, ProcesoControlado.pid, 1)], 0)
+        coordinador.avanzar(espera=0)
+        # Se reprodujo la secuencia: la cola estaba vacía cuando terminó el trabajador.
+        self.assertEqual(eventos[:2], ["cola vacía", "trabajador terminado"])
+        resultado = coordinador.resultado()
+        self.assertEqual(resultado.estado, "completada", resultado.detalle)
+        self.assertEqual(resultado.detalle, ())
+        self.assertEqual(resultado.acumulador.jornadas_completadas, 10)
+        self.assertEqual(coordinador.trabajadores[0].exitcode, 0)
+        self.assertEqual(coordinador.trabajadores[0].lotes, 1)
+
+    def test_terminacion_sin_confirmacion_sigue_siendo_fallo(self):
+        coordinador, eventos = self.preparar([], 0)
+        coordinador.avanzar(espera=0)
+        resultado = coordinador.resultado()
+        self.assertEqual(resultado.estado, "fallida")
+        texto = " ".join(resultado.detalle)
+        self.assertEqual(texto.count("terminó inesperadamente con exitcode 0"), 1)
+
+    def test_error_que_llega_tras_la_consulta_vacia(self):
+        error = ErrorTrabajador(1, ProcesoControlado.pid, 0, "ValueError: controlado", "")
+        coordinador, eventos = self.preparar([error], 1)
+        coordinador.avanzar(espera=0)
+        resultado = coordinador.resultado()
+        self.assertEqual(resultado.estado, "fallida")
+        texto = " ".join(resultado.detalle)
+        self.assertEqual(texto.count("ValueError: controlado"), 1)
+        self.assertNotIn("inesperadamente", texto)
+        self.assertEqual(coordinador.trabajadores[0].exitcode, 1)
 
 
 class ConsolidadorTest(unittest.TestCase):
